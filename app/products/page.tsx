@@ -5,12 +5,11 @@ import { Product } from "@/lib/types"
 import { productService } from "@/lib/product-service"
 import { ProductHeader } from "@/components/products/product-header"
 import { ProductTable } from "@/components/products/product-table"
-import { useToast } from "@/hooks/use-toast"
+import { toast } from "react-toastify"
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
-  const { toast } = useToast()
 
   useEffect(() => {
     loadProducts()
@@ -23,29 +22,23 @@ export default function ProductsPage() {
       console.log("load data:",data);
       setProducts(data)
     } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      })
+      toast.error(error.message)
     } finally {
       setLoading(false)
     }
   }
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this product?")) return
-
     try {
       await productService.delete(id)
-      setProducts((prev) => prev.filter((p) => p.id !== id))
-      toast({ title: "Product deleted successfully" })
+      setProducts((prev) => prev.filter((p) => p._id !== id))
+      console.log("Delete Success");
+      
+      toast.success("Product deleted successfully!")
     } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message,
-        variant: "destructive",
-      })
+      console.log("Xoa loi");
+      
+      toast.error(error.message)
     }
   }
 

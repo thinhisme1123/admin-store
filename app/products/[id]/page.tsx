@@ -21,6 +21,10 @@ export default function ProductDetailsPage() {
     const loadProduct = async () => {
       try {
         const data = await productService.getById(id)
+        console.log(123);
+        
+        console.log(data);
+        
         setProduct(data)
       } catch (error: any) {
         toast({
@@ -148,7 +152,7 @@ export default function ProductDetailsPage() {
             )}
 
             <div className="flex gap-3 border-t border-border/30 pt-4">
-              <Link href={`/products/${product.id}/edit`} className="flex-1">
+              <Link href={`/products/${product._id}/edit`} className="flex-1">
                 <Button className="w-full">Edit Product</Button>
               </Link>
             </div>

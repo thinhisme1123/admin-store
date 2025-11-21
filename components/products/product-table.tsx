@@ -64,9 +64,9 @@ export function ProductTable({ products, onDelete }: ProductTableProps) {
             <tbody className="divide-y divide-border/30">
               {products.map((product) => (
                 <tr
-                  key={product.id}
+                  key={product._id}
                   className="hover:bg-muted/40 transition-colors duration-150"
-                  onMouseEnter={() => setHoveredId(product.id)}
+                  onMouseEnter={() => setHoveredId(product._id)}
                   onMouseLeave={() => setHoveredId(null)}
                 >
                   <td className="px-6 py-4">
@@ -111,7 +111,7 @@ export function ProductTable({ products, onDelete }: ProductTableProps) {
                   <td className="px-6 py-4 text-right">
                     <div className="group relative">
                       <div className="flex items-center justify-end gap-2 opacity-100 group-hover:opacity-100 transition-opacity">
-                        <Link href={`/products/${product.id}`}>
+                        <Link href={`/products/${product._id}`}>
                           <Button
                             variant="ghost"
                             size="sm"
@@ -124,7 +124,7 @@ export function ProductTable({ products, onDelete }: ProductTableProps) {
                             />
                           </Button>
                         </Link>
-                        <Link href={`/products/${product.id}/edit`}>
+                        <Link href={`/products/${product._id}/edit`}>
                           <Button
                             variant="outline"
                             size="sm"
@@ -139,7 +139,7 @@ export function ProductTable({ products, onDelete }: ProductTableProps) {
                           size="sm"
                           className="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
                           onClick={() =>
-                            handleDeleteClick(product.id, product.title)
+                            handleDeleteClick(product._id, product.title)
                           }
                           title="Delete product"
                         >

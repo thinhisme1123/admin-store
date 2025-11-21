@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
       updatedAt: new Date().toISOString(),
     }
 
-    productsStorage.set(newProduct.id, newProduct)
+    productsStorage.set(newProduct._id, newProduct)
 
     return NextResponse.json(
       {
